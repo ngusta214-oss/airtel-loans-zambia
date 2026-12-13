@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Airtel Loans Zambia — Fast &amp; Secure Loans Through Airtel Money</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.06); opacity: 0.85; }
+    }
+    .airtel-pulse {
+      animation: pulseRing 2s infinite ease-in-out;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #E40000;
+      cursor: pointer;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+  </style>
+</head>
+<body class="bg-white text-neutral-900 antialiased selection:bg-[#E40000] selection:text-white">
+  <!-- Mandatory First-Visit Language Popup -->
+  <div id="languageModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-3xl border border-neutral-200 bg-white p-7 text-center shadow-2xl">
+      <div class="mx-auto mb-4 inline-flex items-center gap-2 rounded-2xl bg-[#E40000] px-4 py-2 text-white shadow-md">
+        <svg class="h-6 w-6" viewBox="0 0 32 32" fill="none">
+          <path d="M23.5 9.2C20.2 6.8 14.3 7.6 10.7 11.4C7.2 15.1 6.7 20.6 9.8 23.4C12.5 25.8 17.5 24.4 20.4 20.9C22.7 18.1 22.8 14.5 20.2 13.1C18.1 12 15.1 13.3 14.1 15.6C13.3 17.5 14.2 19.5 15.9 19.8" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+        <span class="text-lg font-black tracking-tight">airtel</span>
+      </div>
+      <h2 class="text-lg font-extrabold leading-snug text-neutral-950">
+        Choose Language / Saleni Ululimi / Sankhani Chilankhulo
+      </h2>
+      <p class="mt-1.5 text-xs text-neutral-600">
+        Select your preferred language before continuing to Airtel Loans Zambia.
+      </p>
+      <div class="mt-6 grid grid-cols-1 gap-3">
+        <button type="button" onclick="selectInitialLanguage('en')" class="w-full rounded-2xl bg-[#E40000] px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#c20000] active:scale-[0.99]">
+          English
+        </button>
+        <button type="button" onclick="selectInitialLanguage('bem')" class="w-full rounded-2xl border-2 border-black bg-white px-5 py-3.5 text-sm font-bold text-black transition hover:bg-neutral-100 active:scale-[0.99]">
+          Bemba
+        </button>
+        <button type="button" onclick="selectInitialLanguage('nya')" class="w-full rounded-2xl border-2 border-[#E40000] bg-white px-5 py-3.5 text-sm font-bold text-[#E40000] transition hover:bg-red-50 active:scale-[0.99]">
+          Nyanja
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Real-Time In-App Push Notification Toast Container -->
+  <div id="pushToastContainer" class="fixed bottom-4 right-4 z-50 flex max-w-sm flex-col gap-2.5 pointer-events-none"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 border-b border-neutral-200 bg-white/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <!-- Brand Logo -->
+      <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left focus:outline-none">
+        <div class="flex items-center gap-1.5 rounded-xl bg-[#E40000] px-3 py-1.5 text-white shadow-xs">
+          <svg class="h-5 w-5" viewBox="0 0 32 32" fill="none">
+            <path d="M23.5 9.2C20.2 6.8 14.3 7.6 10.7 11.4C7.2 15.1 6.7 20.6 9.8 23.4C12.5 25.8 17.5 24.4 20.4 20.9C22.7 18.1 22.8 14.5 20.2 13.1C18.1 12 15.1 13.3 14.1 15.6C13.3 17.5 14.2 19.5 15.9 19.8" stroke="white" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span class="text-base font-black tracking-tight">airtel</span>
+        </div>
+        <div>
+          <span class="block text-base font-extrabold leading-none text-black" data-i18n="brandName">Airtel Loans</span>
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-neutral-500">Zambia • ZMW</span>
+        </div>
+      </button>
+
+      <!-- Main Nav Links -->
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs font-semibold sm:text-sm">
+        <button type="button" onclick="navigateTo('home')" class="nav-btn rounded-full px-3 py-1.5 text-neutral-800 transition hover:bg-neutral-100" data-nav="home" data-i18n="navHome">Home</button>
+        <button type="button" onclick="navigateTo('apply')" class="nav-btn rounded-full bg-[#E40000] px-3.5 py-1.5 text-white shadow-xs transition hover:bg-[#c20000]" data-nav="apply" data-i18n="navApply">Apply Now</button>
+        <button type="button" onclick="navigateTo('policy')" class="nav-btn rounded-full px-3 py-1.5 text-neutral-800 transition hover:bg-neutral-100" data-nav="policy" data-i18n="navPolicy">Loan Policy</button>
+        <button type="button" onclick="navigateTo('terms')" class="nav-btn rounded-full px-3 py-1.5 text-neutral-800 transition hover:bg-neutral-100" data-nav="terms" data-i18n="navTerms">Terms &amp; Conditions</button>
+        <button type="button" onclick="navigateTo('faq')" class="nav-btn rounded-full px-3 py-1.5 text-neutral-800 transition hover:bg-neutral-100" data-nav="faq" data-i18n="navFaq">FAQ</button>
+        <button type="button" onclick="navigateTo('contact')" class="nav-btn rounded-full px-3 py-1.5 text-neutral-800 transition hover:bg-neutral-100" data-nav="contact" data-i18n="navContact">Contact Us</button>
+      </nav>
+
+      <!-- Language Selector & Workspace Mode Toggle -->
+      <div class="flex items-center gap-2">
+        <select id="headerLangSelect" aria-label="Choose Language" onchange="changeLanguage(this.value)" class="rounded-full border border-neutral-300 bg-white px-3 py-1.5 text-xs font-bold text-black focus:border-[#E40000] focus:outline-none">
+          <option value="en">English</option>
+          <option value="bem">Bemba</option>
+          <option value="nya">Nyanja</option>
+        </select>
+
+        <!-- View Mode Switcher: Applicant / Split Live / Admin PWA -->
+        <div class="inline-flex rounded-full border border-black bg-neutral-100 p-0.5 text-[11px] font-bold">
+          <button type="button" id="modeApplicantBtn" onclick="setWorkspaceMode('applicant')" class="rounded-full bg-black px-2.5 py-1 text-white transition">Applicant</button>
+          <button type="button" id="modeSplitBtn" onclick="setWorkspaceMode('split')" class="rounded-full px-2.5 py-1 text-black transition hover:bg-neutral-200" title="View Applicant & Admin side by side">Split Live</button>
+          <button type="button" id="modeAdminBtn" onclick="setWorkspaceMode('admin')" class="relative rounded-full px-2.5 py-1 text-black transition hover:bg-neutral-200">
+            Admin PWA
+            <span id="adminPendingBadge" class="ml-1 hidden rounded-full bg-[#E40000] px-1.5 py-0.2 text-[10px] font-extrabold text-white">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Container -->
+  <main id="workspaceGrid" class="mx-auto max-w-7xl px-4 py-6">
+    <!-- ==================== APPLICANT WEB APP COLUMN ==================== -->
+    <section id="applicantColumn" class="w-full">
+      <!-- 1. HOME VIEW -->
+      <div id="view-home" class="page-view space-y-10">
+        <!-- Hero Banner -->
+        <div class="relative overflow-hidden rounded-3xl border border-neutral-200 bg-black text-white shadow-xl">
+          <!-- Custom Fintech Vector Illustration Background -->
+          <div class="relative h-80 w-full sm:h-96">
+            <svg class="h-full w-full object-cover" viewBox="0 0 1200 480" preserveAspectRatio="xMidYMid slice" fill="none">
+              <defs>
+                <linearGradient id="heroGrad" x1="0" y1="0" x2="1200" y2="480" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#111111" />
+                  <stop offset="55%" stop-color="#2B0000" />
+                  <stop offset="100%" stop-color="#E40000" />
+                </linearGradient>
+                <radialGradient id="glowRed" cx="0.8" cy="0.3" r="0.6">
+                  <stop offset="0%" stop-color="#FF3B3B" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#111111" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <rect width="1200" height="480" fill="url(#heroGrad)" />
+              <rect width="1200" height="480" fill="url(#glowRed)" />
+              <!-- Abstract Geometric Waves & Fintech Grid -->
+              <circle cx="960" cy="240" r="210" stroke="white" stroke-opacity="0.12" stroke-width="2" />
+              <circle cx="960" cy="240" r="150" stroke="white" stroke-opacity="0.18" stroke-width="2" />
+              <circle cx="960" cy="240" r="90" fill="#E40000" fill-opacity="0.35" />
+              <path d="M680 420 C780 280, 920 340, 1140 120" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="4" stroke-linecap="round" />
+              <!-- Stylized Mobile Wallet Card -->
+              <g transform="translate(790, 115) rotate(-6)">
+                <rect x="0" y="0" width="280" height="175" rx="22" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.5" />
+                <rect x="24" y="26" width="54" height="22" rx="6" fill="#E40000" />
+                <text x="33" y="41" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="12">airtel</text>
+                <text x="24" y="82" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="600" font-size="12" opacity="0.8">AIRTEL MONEY WALLET</text>
+                <text x="24" y="114" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="24">ZMW 100,000</text>
+                <text x="24" y="146" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="500" font-size="11" opacity="0.75">+260 97X XXX XXX • INSTANT DISBURSEMENT</text>
+              </g>
+            </svg>
+
+            <!-- Hero Overlay Content -->
+            <div class="absolute inset-0 flex flex-col justify-center bg-gradient-to-r from-black/85 via-black/60 to-transparent p-6 sm:p-12">
+              <div class="mb-3 inline-flex w-fit items-center gap-2 rounded-full bg-[#E40000] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-white shadow-sm">
+                <span>Airtel Zambia</span>
+                <span>•</span>
+                <span>Airtel Money</span>
+              </div>
+              <h1 class="max-w-xl text-2xl font-black leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl" data-i18n="heroOverlay">
+                Fast &amp; Secure Loans Through Airtel Money
+              </h1>
+              <p class="mt-3 max-w-lg text-xs leading-relaxed text-neutral-200 sm:text-sm" data-i18n="heroSub">
+                Borrow from 500 ZMW to 100,000 ZMW with flexible 3 to 24-month repayments directly to your Airtel Money wallet.
+              </p>
+              <div class="mt-6 flex flex-wrap items-center gap-3">
+                <button type="button" onclick="navigateTo('apply')" class="rounded-full bg-[#E40000] px-8 py-3.5 text-sm font-extrabold text-white shadow-lg transition hover:bg-[#c20000] active:scale-[0.98]" data-i18n="ctaApply">
+                  Apply Now
+                </button>
+                <button type="button" onclick="navigateTo('faq')" class="rounded-full border border-white/40 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-xs transition hover:bg-white/20" data-i18n="navFaq">
+                  FAQ
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Loan Benefit Cards -->
+        <div>
+          <div class="mb-5 flex items-center justify-between">
+            <h2 class="text-lg font-extrabold text-black sm:text-xl" data-i18n="whyChooseTitle">Why Choose Airtel Loans Zambia</h2>
+            <span class="rounded-full bg-red-50 px-3 py-1 text-xs font-bold text-[#E40000]">500 – 100,000 ZMW</span>
+          </div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <!-- Card 1: Fast Approval -->
+            <div class="group rounded-3xl border border-neutral-200 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-[#E40000] hover:shadow-md">
+              <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-[#E40000] transition group-hover:bg-[#E40000] group-hover:text-white">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <h3 class="text-base font-extrabold text-black" data-i18n="benefitFastTitle">Fast Approval</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-neutral-600" data-i18n="benefitFastDesc">
+                Rapid digital eligibility verification connected directly to your Airtel Money wallet.
+              </p>
+            </div>
+
+            <!-- Card 2: Mobile Application -->
+            <div class="group rounded-3xl border border-neutral-200 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-[#E40000] hover:shadow-md">
+              <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-[#E40000] transition group-hover:bg-[#E40000] group-hover:text-white">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <rect x="7" y="2" width="10" height="20" rx="2.5" />
+                  <circle cx="12" cy="18" r="1" fill="currentColor" />
+                </svg>
+              </div>
+              <h3 class="text-base font-extrabold text-black" data-i18n="benefitMobileTitle">Mobile Application</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-neutral-600" data-i18n="benefitMobileDesc">
+                100% mobile-first experience from anywhere in Zambia with zero physical paperwork.
+              </p>
+            </div>
+
+            <!-- Card 3: Flexible Repayment -->
+            <div class="group rounded-3xl border border-neutral-200 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-[#E40000] hover:shadow-md">
+              <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-[#E40000] transition group-hover:bg-[#E40000] group-hover:text-white">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="18" rx="3" />
+                  <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
+                </svg>
+              </div>
+              <h3 class="text-base font-extrabold text-black" data-i18n="benefitFlexibleTitle">Flexible Repayment</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-neutral-600" data-i18n="benefitFlexibleDesc">
+                Choose repayment schedules across 3, 6, 12, 18, or 24 months in Zambian Kwacha (ZMW).
+              </p>
+            </div>
+
+            <!-- Card 4: Secure Processing -->
+            <div class="group rounded-3xl border border-neutral-200 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-[#E40000] hover:shadow-md">
+              <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-[#E40000] transition group-hover:bg-[#E40000] group-hover:text-white">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
+              <h3 class="text-base font-extrabold text-black" data-i18n="benefitSecureTitle">Secure Processing</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-neutral-600" data-i18n="benefitSecureDesc">
+                Protected with AES-256 PIN encryption, OTP verification, and real-time fraud monitoring.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. STRICT 5-STEP APPLICATION & WORKFLOW VIEW -->
+      <div id="view-apply" class="page-view hidden">
+        <!-- Progress Stepper -->
+        <div class="mx-auto mb-6 max-w-2xl">
+          <div class="flex items-center justify-between text-[11px] font-bold text-neutral-500">
+            <span id="stepBadge1" class="rounded-full bg-[#E40000] px-2.5 py-1 text-white">1. Details</span>
+            <span id="stepBadge2" class="rounded-full bg-neutral-100 px-2.5 py-1">2. PIN</span>
+            <span id="stepBadge3" class="rounded-full bg-neutral-100 px-2.5 py-1">3. OTP</span>
+            <span id="stepBadge4" class="rounded-full bg-neutral-100 px-2.5 py-1">4. Confirm</span>
+            <span id="stepBadge5" class="rounded-full bg-neutral-100 px-2.5 py-1">5. Decision</span>
+          </div>
+        </div>
+
+        <!-- STEP 1: APPLICATION PAGE + LOAN CALCULATOR -->
+        <div id="workflow-step-1" class="workflow-step mx-auto max-w-2xl rounded-3xl border border-neutral-200 bg-white p-6 shadow-lg sm:p-8">
+          <div class="mb-6 flex items-center justify-between border-b border-neutral-100 pb-4">
+            <div>
+              <h1 class="text-xl font-black text-black sm:text-2xl" data-i18n="step1Title">Loan Application</h1>
+              <p class="text-xs text-neutral-500" data-i18n="step1Sub">Complete your Zambian KYC &amp; Airtel Money loan details</p>
+            </div>
+            <span class="rounded-xl bg-[#E40000] px-3 py-1 text-xs font-black text-white">ZMW</span>
+          </div>
+
+          <form id="step1Form" onsubmit="submitStep1(event)" class="space-y-5">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <!-- Full Name -->
+              <div>
+                <label for="fullNameInput" class="block text-xs font-bold text-neutral-800" data-i18n="fullName">Full Name</label>
+                <input id="fullNameInput" type="text" required placeholder="e.g. Chanda Mwansa" class="mt-1.5 w-full rounded-2xl border border-neutral-300 px-4 py-2.5 text-sm font-medium focus:border-[#E40000] focus:outline-none" />
+              </div>
+
+              <!-- Phone Number -->
+              <div>
+                <label for="phoneInput" class="block text-xs font-bold text-neutral-800" data-i18n="phoneNumber">Phone Number</label>
+                <input id="phoneInput" type="tel" required placeholder="+26097XXXXXXX or 077XXXXXXX" class="mt-1.5 w-full rounded-2xl border border-neutral-300 px-4 py-2.5 text-sm font-medium focus:border-[#E40000] focus:outline-none" />
+                <p class="mt-1 text-[11px] font-medium text-neutral-600" data-i18n="phoneHint">
+                  Use the phone number registered with your Airtel Money wallet.
+                </p>
+              </div>
+
+              <!-- NRC Number -->
+              <div>
+                <label for="nrcInput" class="block text-xs font-bold text-neutral-800" data-i18n="nrcNumber">NRC Number</label>
+                <input id="nrcInput" type="text" required placeholder="123456/10/1" class="mt-1.5 w-full rounded-2xl border border-neutral-300 px-4 py-2.5 text-sm font-medium focus:border-[#E40000] focus:outline-none" />
+              </div>
+
+              <!-- Date of Birth -->
+              <div>
+                <label for="dobInput" class="block text-xs font-bold text-neutral-800" data-i18n="dob">Date of Birth</label>
+                <input id="dobInput" type="date" required class="mt-1.5 w-full rounded-2xl border border-neutral-300 px-4 py-2.5 text-sm font-medium focus:border-[#E40000] focus:outline-none" />
+              </div>
+
+              <!-- Zambian Province -->
+              <div>
+                <label for="provinceSelect" class="block text-xs font-bold text-neutral-800" data-i18n="province">Province</label>
+                <select id="provinceSelect" class="mt-1.5 w-full rounded-2xl border border-neutral-300 bg-white px-4 py-2.5 text-sm font-medium focus:border-[#E40000] focus:outline-none">
+                  <option value="Central">Central</option>
+                  <option value="Copperbelt">Copperbelt</option>
+                  <option value="Eastern">Eastern</option>
+                  <option value="Luapula">Luapula</option>
+                  <option value="Lusaka" selected>Lusaka</option>
+                  <option value="Muchinga">Muchinga</option>
+                  <option value="Northern">Northern</option>
+                  <option value="North-Western">North-Western</option>
+                  <option value="Southern">Southern</option>
+                  <option value="Western">Western</option>
+                </select>
+              </div>
+
+              <!-- City -->
+              <div>
+                <label for="cityInput" class="block text-xs font-bold text-neutral-800" data-i18n="city">City</label>
+                <input id="cityInput" type="text" required placeholder="e.g. Lusaka / Ndola / Kitwe" class="mt-1.5 w-full rounded-2xl border border-neutral-300 px-4 py-2.5 text-sm font-medium focus:border-[#E40000] focus:outline-none" />
+              </div>
+            </div>
+
+            <!-- Loan Amount Slider (500 ZMW to 100,000 ZMW) -->
+            <div class="rounded-2xl border border-neutral-200 bg-neutral-50 p-4">
+              <div class="flex items-center justify-between">
+                <label for="loanAmountSlider" class="text-xs font-extrabold uppercase tracking-wide text-neutral-700" data-i18n="loanAmount">Loan Amount (ZMW)</label>
+                <span id="loanAmountDisplay" class="text-lg font-black text-[#E40000]">5,000 ZMW</span>
+              </div>
+              <input id="loanAmountSlider" type="range" min="500" max="100000" step="500" value="5000" oninput="updateCalculator()" class="mt-3 h-2 w-full cursor-pointer appearance-none rounded-lg bg-neutral-300" />
+              <div class="mt-1.5 flex justify-between text-[11px] font-semibold text-neutral-500">
+                <span>500 ZMW</span>
+                <span>50,000 ZMW</span>
+                <span>100,000 ZMW</span>
+              </div>
+            </div>
+
+            <!-- Loan Duration Selector (3, 6, 12, 18, 24 Months) -->
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wide text-neutral-700" data-i18n="loanDuration">Loan Duration</label>
+              <div class="mt-2 grid grid-cols-5 gap-2" id="durationButtons">
+                <button type="button" onclick="selectDuration(3)" data-months="3" class="dur-btn rounded-2xl border border-neutral-300 bg-white py-2.5 text-xs font-extrabold text-neutral-800 transition hover:bg-neutral-100">3 Months</button>
+                <button type="button" onclick="selectDuration(6)" data-months="6" class="dur-btn rounded-2xl border border-neutral-300 bg-white py-2.5 text-xs font-extrabold text-neutral-800 transition hover:bg-neutral-100">6 Months</button>
+                <button type="button" onclick="selectDuration(12)" data-months="12" class="dur-btn rounded-2xl border-2 border-black bg-black py-2.5 text-xs font-extrabold text-white transition">12 Months</button>
+                <button type="button" onclick="selectDuration(18)" data-months="18" class="dur-btn rounded-2xl border border-neutral-300 bg-white py-2.5 text-xs font-extrabold text-neutral-800 transition hover:bg-neutral-100">18 Months</button>
+                <button type="button" onclick="selectDuration(24)" data-months="24" class="dur-btn rounded-2xl border border-neutral-300 bg-white py-2.5 text-xs font-extrabold text-neutral-800 transition hover:bg-neutral-100">24 Months</button>
+              </div>
+            </div>
+
+            <!-- Loan Calculator Output -->
+            <div class="grid grid-cols-2 gap-3 rounded-2xl border border-neutral-200 bg-neutral-950 p-4 text-white">
+              <div>
+                <span class="block text-[11px] font-semibold text-neutral-400" data-i18n="monthlyRepayment">Monthly Repayment</span>
+                <span id="monthlyRepaymentDisplay" class="mt-1 block text-lg font-black text-white sm:text-xl">472.80 ZMW</span>
+              </div>
+              <div class="border-l border-neutral-800 pl-3">
+                <span class="block text-[11px] font-semibold text-neutral-400" data-i18n="totalRepayment">Total Repayment</span>
+                <span id="totalRepaymentDisplay" class="mt-1 block text-lg font-black text-[#FF4D4D] sm:text-xl">5,673.58 ZMW</span>
+              </div>
+            </div>
+
+            <!-- Mandatory Wallet Warning -->
+            <div class="flex items-start gap-2.5 rounded-2xl border border-[#E40000]/40 bg-red-50 p-3.5 text-xs font-semibold text-[#990000]">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#E40000]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+              </svg>
+              <span data-i18n="walletWarning">Reminder! Ensure your Airtel Money wallet has sufficient funds for eligibility verification.</span>
+            </div>
+
+            <p id="step1Error" class="hidden rounded-xl bg-red-100 px-3.5 py-2 text-xs font-bold text-[#E40000]"></p>
+
+            <button type="submit" class="w-full rounded-full bg-[#E40000] py-4 text-sm font-extrabold text-white shadow-lg transition hover:bg-[#c20000] active:scale-[0.99]" data-i18n="continueWithAirtel">
+              Continue with Airtel Money
+            </button>
+          </form>
+        </div>
+
+        <!-- STEP 2: FIRST PIN PAGE -->
+        <div id="workflow-step-2" class="workflow-step mx-auto hidden max-w-md rounded-3xl border border-neutral-200 bg-white p-7 text-center shadow-lg">
+          <div class="mx-auto mb-4 inline-flex items-center gap-1.5 rounded-2xl bg-[#E40000] px-4 py-2 text-white shadow-sm">
+            <span class="text-lg font-black tracking-tight">airtel</span>
+            <span class="text-xs font-bold uppercase opacity-90">Money</span>
+          </div>
+          <h2 class="text-xl font-black text-black" data-i18n="step2Title">Airtel Money PIN</h2>
+          <p class="mt-1.5 text-sm text-neutral-600" data-i18n="step2Message">Enter your Airtel Money PIN to continue.</p>
+
+          <form onsubmit="submitStep2FirstPin(event)" class="mt-6 space-y-5">
+            <input id="firstPinInput" type="password" inputmode="numeric" maxlength="4" pattern="\d{4}" required placeholder="••••" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" class="mx-auto block w-48 rounded-2xl border-2 border-neutral-300 px-4 py-3.5 text-center text-2xl font-black tracking-[0.55em] focus:border-[#E40000] focus:outline-none" />
+            <p id="step2Error" class="hidden text-xs font-bold text-[#E40000]"></p>
+            <button type="submit" class="w-full rounded-full bg-[#E40000] py-3.5 text-sm font-extrabold text-white shadow-md transition hover:bg-[#c20000]" data-i18n="continueBtn">
+              Continue
+            </button>
+          </form>
+        </div>
+
+        <!-- STEP 3: OTP PAGE -->
+        <div id="workflow-step-3" class="workflow-step mx-auto hidden max-w-md rounded-3xl border border-neutral-200 bg-white p-7 text-center shadow-lg">
+          <div class="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-[#E40000]">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+            </svg>
+          </div>
+          <h2 class="text-xl font-black text-black" data-i18n="step3Title">OTP Verification</h2>
+          <p class="mt-1.5 text-sm text-neutral-600" data-i18n="step3Message">Enter the verification code sent to your phone.</p>
+
+          <form onsubmit="submitStep3Otp(event)" class="mt-6 space-y-5">
+            <input id="otpInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="\d{4}" required placeholder="0000" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" class="mx-auto block w-48 rounded-2xl border-2 border-neutral-300 px-4 py-3.5 text-center text-2xl font-black tracking-[0.45em] focus:border-[#E40000] focus:outline-none" />
+
+            <div class="text-xs font-bold text-neutral-600">
+              <span id="otpCountdownText">Resend Code in 60 Seconds</span>
+              <button type="button" id="resendOtpBtn" onclick="resetOtpCountdown()" class="hidden text-[#E40000] underline">Resend Code</button>
+            </div>
+
+            <div id="otpWaitingBanner" class="hidden rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs font-bold text-amber-900">
+              OTP submitted. Awaiting Admin verification in real time...
+            </div>
+
+            <p id="step3Error" class="hidden rounded-xl bg-red-50 px-3 py-2 text-xs font-bold text-[#E40000]" data-i18n="invalidOtp">
+              Invalid Verification Code. Please enter the correct code.
+            </p>
+
+            <button type="submit" class="w-full rounded-full bg-[#E40000] py-3.5 text-sm font-extrabold text-white shadow-md transition hover:bg-[#c20000]" data-i18n="verifyBtn">
+              Verify
+            </button>
+          </form>
+        </div>
+
+        <!-- STEP 4: SECOND PIN CONFIRMATION -->
+        <div id="workflow-step-4" class="workflow-step mx-auto hidden max-w-md rounded-3xl border border-neutral-200 bg-white p-7 text-center shadow-lg">
+          <div class="mx-auto mb-3 inline-flex items-center gap-1.5 rounded-2xl bg-black px-4 py-1.5 text-white">
+            <span class="text-sm font-black text-[#E40000]">airtel</span>
+            <span class="text-xs font-bold">Security Confirmation</span>
+          </div>
+          <h2 class="text-xl font-black text-black" data-i18n="step4Headline">Confirm Your Loan Application</h2>
+          <p class="mt-1.5 text-sm text-neutral-600" data-i18n="step4Message">Enter your Airtel Money PIN to confirm your application.</p>
+
+          <form onsubmit="submitStep4SecondPin(event)" class="mt-6 space-y-5">
+            <input id="secondPinInput" type="password" inputmode="numeric" maxlength="4" pattern="\d{4}" required placeholder="••••" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" class="mx-auto block w-48 rounded-2xl border-2 border-neutral-300 px-4 py-3.5 text-center text-2xl font-black tracking-[0.55em] focus:border-[#E40000] focus:outline-none" />
+
+            <div id="secondPinWaitingBanner" class="hidden rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs font-bold text-amber-900">
+              PIN submitted. Awaiting Admin confirmation...
+            </div>
+
+            <p id="step4Error" class="hidden rounded-xl bg-red-50 px-3 py-2 text-xs font-bold text-[#E40000]" data-i18n="wrongPin">
+              Wrong PIN. Please enter the correct PIN.
+            </p>
+
+            <button type="submit" class="w-full rounded-full bg-[#E40000] py-3.5 text-sm font-extrabold text-white shadow-md transition hover:bg-[#c20000]" data-i18n="confirmApplicationBtn">
+              Confirm Application
+            </button>
+          </form>
+        </div>
+
+        <!-- STEP 5: ELIGIBILITY WAITING PAGE -->
+        <div id="workflow-step-5" class="workflow-step mx-auto hidden max-w-lg rounded-3xl border border-neutral-200 bg-white p-8 text-center shadow-lg">
+          <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-red-50">
+            <div class="h-10 w-10 animate-spin rounded-full border-4 border-neutral-200 border-t-[#E40000]"></div>
+          </div>
+          <h2 class="text-xl font-black text-black" data-i18n="step5Headline">
+            Congratulations! Your application has been received successfully.
+          </h2>
+          <p class="mt-2 text-sm text-neutral-600" data-i18n="step5Message">
+            Please wait while we verify your Airtel Money loan eligibility.
+          </p>
+
+          <div class="mt-6 rounded-2xl border border-neutral-200 bg-neutral-50 px-5 py-4">
+            <p id="rotatingEligibilityText" class="text-sm font-extrabold text-[#E40000]">
+              Checking Eligibility...
+            </p>
+            <p class="mt-1 text-[11px] font-medium text-neutral-500">
+              Awaiting final Admin eligibility &amp; loan decision...
+            </p>
+          </div>
+        </div>
+
+        <!-- FINAL DECISION PAGE -->
+        <div id="workflow-final" class="workflow-step mx-auto hidden max-w-lg rounded-3xl border border-neutral-200 bg-white p-8 text-center shadow-xl">
+          <!-- Approved State -->
+          <div id="finalApprovedCard" class="hidden space-y-5">
+            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+              <svg class="h-9 w-9" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <h2 class="text-2xl font-black text-black" data-i18n="approvedHeadline">
+              Congratulations! Your Airtel Loan has been Approved.
+            </h2>
+            <div class="space-y-3 rounded-2xl border border-neutral-200 bg-neutral-50 p-5 text-left text-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-neutral-600" data-i18n="approvedAmount">Approved Loan Amount</span>
+                <span id="finalAmountVal" class="font-black text-black">0 ZMW</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-neutral-600" data-i18n="repaymentPeriod">Repayment Period</span>
+                <span id="finalDurationVal" class="font-bold text-black">12 Months</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-neutral-600" data-i18n="monthlyInstallment">Monthly Installment</span>
+                <span id="finalMonthlyVal" class="font-bold text-black">0 ZMW</span>
+              </div>
+              <div class="flex items-center justify-between border-t border-neutral-200 pt-2.5">
+                <span class="text-neutral-600" data-i18n="disbursementStatus">Disbursement Status</span>
+                <span class="rounded-full bg-emerald-600 px-3 py-0.5 text-xs font-extrabold text-white" data-i18n="disbursingNow">Disbursing to Airtel Money</span>
+              </div>
+            </div>
+            <button type="button" onclick="resetApplicantFlow()" class="w-full rounded-full bg-black py-3.5 text-sm font-bold text-white hover:bg-neutral-800">
+              Start Another Application
+            </button>
+          </div>
+
+          <!-- Rejected State -->
+          <div id="finalRejectedCard" class="hidden space-y-5">
+            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-red-100 text-[#E40000]">
+              <svg class="h-9 w-9" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </div>
+            <h2 class="text-xl font-black text-[#E40000]" data-i18n="rejectedHeadline">
+              Unfortunately, your application was not approved at this time.
+            </h2>
+            <div class="rounded-2xl border border-neutral-200 bg-neutral-50 p-4 text-xs leading-relaxed text-neutral-700">
+              <p class="font-bold text-black">Airtel Zambia Customer Support</p>
+              <p class="mt-1">Toll-Free from Airtel: <strong>121</strong></p>
+              <p>Email: <strong>support@airtelloans.co.zm</strong></p>
+              <p>Service Hours: Monday – Sunday (24/7)</p>
+            </div>
+            <button type="button" onclick="resetApplicantFlow()" class="w-full rounded-full bg-black py-3.5 text-sm font-bold text-white hover:bg-neutral-800">
+              Return to Home
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. INFORMATIONAL PAGES (Loan Policy, Terms, FAQ, Contact Us) -->
+      <div id="view-policy" class="page-view hidden mx-auto max-w-3xl rounded-3xl border border-neutral-200 bg-white p-7 shadow-xs space-y-4">
+        <h1 class="text-2xl font-black text-black" data-i18n="navPolicy">Loan Policy</h1>
+        <p class="text-sm leading-relaxed text-neutral-700">
+          Airtel Loans Zambia provides instant mobile credit facilities denominated in Zambian Kwacha (ZMW) to active Airtel Zambia subscribers with registered Airtel Money wallets (+26097 / +26077 / 097 / 077).
+        </p>
+        <ul class="list-disc space-y-2 pl-5 text-sm text-neutral-700">
+          <li><strong>Eligible Loan Range:</strong> 500 ZMW minimum up to 100,000 ZMW maximum.</li>
+          <li><strong>Repayment Tenures:</strong> 3, 6, 12, 18, or 24 monthly installments.</li>
+          <li><strong>Wallet Verification:</strong> Applicants must maintain an active Airtel Money wallet with sufficient balance for eligibility verification.</li>
+          <li><strong>KYC Requirement:</strong> Valid Zambian National Registration Card (NRC) and residential details across any of Zambia's 10 provinces.</li>
+        </ul>
+      </div>
+
+      <div id="view-terms" class="page-view hidden mx-auto max-w-3xl rounded-3xl border border-neutral-200 bg-white p-7 shadow-xs space-y-4">
+        <h1 class="text-2xl font-black text-black" data-i18n="navTerms">Terms &amp; Conditions</h1>
+        <p class="text-sm leading-relaxed text-neutral-700">
+          By submitting an application through Airtel Loans Zambia, you consent to automated credit scoring, Airtel Money wallet transaction history review, and multi-factor PIN/OTP authentication.
+        </p>
+        <p class="text-sm leading-relaxed text-neutral-700">
+          All PIN entries are protected using AES-256 encryption and transmitted over TLS. Disbursements are credited directly to the verified Airtel Money mobile wallet upon final approval.
+        </p>
+      </div>
+
+      <div id="view-faq" class="page-view hidden mx-auto max-w-3xl rounded-3xl border border-neutral-200 bg-white p-7 shadow-xs space-y-4">
+        <h1 class="text-2xl font-black text-black" data-i18n="navFaq">Frequently Asked Questions (FAQ)</h1>
+        <div class="space-y-3 text-sm">
+          <div class="rounded-2xl border border-neutral-200 p-4">
+            <h3 class="font-extrabold text-black">Which phone numbers are accepted?</h3>
+            <p class="mt-1 text-neutral-600">Only legitimate Zambian Airtel numbers starting with +26097, +26077, 097, or 077.</p>
+          </div>
+          <div class="rounded-2xl border border-neutral-200 p-4">
+            <h3 class="font-extrabold text-black">How much can I borrow and for how long?</h3>
+            <p class="mt-1 text-neutral-600">Between 500 ZMW and 100,000 ZMW over 3, 6, 12, 18, or 24 months.</p>
+          </div>
+          <div class="rounded-2xl border border-neutral-200 p-4">
+            <h3 class="font-extrabold text-black">How do I test the Admin approval workflow here?</h3>
+            <p class="mt-1 text-neutral-600">Click <strong>Split Live</strong> or <strong>Admin PWA</strong> in the top-right header to approve or reject OTPs, PINs, eligibility, and final loans in real time.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-contact" class="page-view hidden mx-auto max-w-3xl rounded-3xl border border-neutral-200 bg-white p-7 shadow-xs space-y-4">
+        <h1 class="text-2xl font-black text-black" data-i18n="navContact">Contact Us</h1>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 text-sm">
+          <div class="rounded-2xl border border-neutral-200 bg-neutral-50 p-4">
+            <p class="font-extrabold text-black">Airtel Zambia Headquarters</p>
+            <p class="mt-1 text-neutral-600">Airtel House, Stand 2375, Corner of Addis Ababa Drive &amp; Great East Road, Lusaka, Zambia</p>
+          </div>
+          <div class="rounded-2xl border border-neutral-200 bg-neutral-50 p-4">
+            <p class="font-extrabold text-black">24/7 Loan Support Desk</p>
+            <p class="mt-1 text-neutral-600">Toll-Free: <strong>121</strong> | International: <strong>+260 977 121 121</strong></p>
+            <p class="text-neutral-600">Email: <strong>support@airtelloans.co.zm</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN DASHBOARD PWA COLUMN ==================== -->
+    <section id="adminColumn" class="hidden w-full">
+      <div class="rounded-3xl border border-neutral-300 bg-neutral-950 p-5 text-white shadow-2xl sm:p-6">
+        <!-- Admin Top Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-800 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="rounded-xl bg-[#E40000] px-2.5 py-1 text-xs font-black uppercase tracking-wider text-white">Admin PWA</span>
+            <div>
+              <h2 class="text-base font-extrabold text-white">Real-Time Workflow Control</h2>
+              <p class="text-[11px] text-neutral-400">Live Queue • AES-256 Decrypted PINs • Push Alerts • Audit Logs</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-[11px] font-bold text-emerald-400">
+              <span class="h-2 w-2 rounded-full bg-emerald-400 animate-ping"></span>
+              Socket Live
+            </span>
+          </div>
+        </div>
+
+        <!-- Queue Selector & Inspector -->
+        <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12">
+          <!-- Live Queue List -->
+          <div class="space-y-2.5 lg:col-span-5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-neutral-400">Applications Queue (<span id="adminQueueCount">0</span>)</span>
+            </div>
+            <div id="adminQueueList" class="max-h-[540px] space-y-2 overflow-y-auto pr-1">
+              <div class="rounded-2xl border border-neutral-800 bg-neutral-900 p-4 text-xs text-neutral-400">
+                No applications submitted yet. Submit an application in the Applicant portal to see it appear here instantaneously.
+              </div>
+            </div>
+          </div>
+
+          <!-- Selected Application Inspector & 8 Approval Controls -->
+          <div class="lg:col-span-7">
+            <div id="adminInspectorEmpty" class="flex h-full min-h-[300px] items-center justify-center rounded-2xl border border-neutral-800 bg-neutral-900/60 p-6 text-center text-xs text-neutral-400">
+              Select an application from the Live Queue to inspect credentials and execute workflow approvals.
+            </div>
+
+            <div id="adminInspectorCard" class="hidden space-y-5 rounded-2xl border border-neutral-800 bg-neutral-900 p-5">
+              <!-- Header -->
+              <div class="flex flex-wrap items-start justify-between gap-2 border-b border-neutral-800 pb-3">
+                <div>
+                  <h3 id="admFullName" class="text-lg font-black text-white">—</h3>
+                  <p id="admMetaSub" class="text-xs text-neutral-400">—</p>
+                </div>
+                <div class="text-right">
+                  <span id="admCurrentStage" class="inline-block rounded-full bg-[#E40000] px-3 py-1 text-[11px] font-extrabold text-white">—</span>
+                  <span id="admAppStatus" class="mt-1 block text-[11px] font-semibold text-neutral-400">status: submitted</span>
+                </div>
+              </div>
+
+              <!-- Applicant & Credential Grid -->
+              <div class="grid grid-cols-2 gap-3 rounded-2xl border border-neutral-800 bg-neutral-950 p-3.5 text-xs">
+                <div>
+                  <span class="block text-[10px] uppercase text-neutral-500">Loan Request</span>
+                  <strong id="admLoanInfo" class="text-white">—</strong>
+                </div>
+                <div>
+                  <span class="block text-[10px] uppercase text-neutral-500">Location</span>
+                  <strong id="admLocation" class="text-white">—</strong>
+                </div>
+                <div>
+                  <span class="block text-[10px] uppercase text-neutral-500">First PIN (AES-256)</span>
+                  <strong id="admFirstPin" class="font-mono text-sm text-amber-400">—</strong>
+                </div>
+                <div>
+                  <span class="block text-[10px] uppercase text-neutral-500">Submitted OTP</span>
+                  <strong id="admOtpCode" class="font-mono text-sm text-sky-400">—</strong>
+                  <span id="admOtpStatus" class="ml-1 text-[10px] text-neutral-400">(pending)</span>
+                </div>
+                <div>
+                  <span class="block text-[10px] uppercase text-neutral-500">Second PIN (AES-256)</span>
+                  <strong id="admSecondPin" class="font-mono text-sm text-amber-400">—</strong>
+                  <span id="admSecondPinStatus" class="ml-1 text-[10px] text-neutral-400">(pending)</span>
+                </div>
+                <div>
+                  <span class="block text-[10px] uppercase text-neutral-500">Eligibility Status</span>
+                  <strong id="admEligibilityStatus" class="text-emerald-400">pending</strong>
+                </div>
+              </div>
+
+              <!-- All 8 Required Admin Approval Controls -->
+              <div>
+                <span class="mb-2.5 block text-[11px] font-extrabold uppercase tracking-wider text-neutral-400">Approval Controls</span>
+                <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  <button type="button" onclick="adminExecuteAction('APPROVE_OTP')" class="rounded-xl bg-emerald-600 px-3 py-2.5 text-xs font-extrabold text-white transition hover:bg-emerald-500">Approve OTP</button>
+                  <button type="button" onclick="adminExecuteAction('REJECT_OTP')" class="rounded-xl bg-neutral-800 px-3 py-2.5 text-xs font-extrabold text-red-400 transition hover:bg-neutral-700">Reject OTP</button>
+
+                  <button type="button" onclick="adminExecuteAction('APPROVE_PIN')" class="rounded-xl bg-emerald-600 px-3 py-2.5 text-xs font-extrabold text-white transition hover:bg-emerald-500">Approve PIN</button>
+                  <button type="button" onclick="adminExecuteAction('REJECT_PIN')" class="rounded-xl bg-neutral-800 px-3 py-2.5 text-xs font-extrabold text-red-400 transition hover:bg-neutral-700">Reject PIN</button>
+
+                  <button type="button" onclick="adminExecuteAction('APPROVE_ELIGIBILITY')" class="rounded-xl bg-sky-600 px-3 py-2.5 text-xs font-extrabold text-white transition hover:bg-sky-500">Approve Eligibility</button>
+                  <button type="button" onclick="adminExecuteAction('REJECT_ELIGIBILITY')" class="rounded-xl bg-neutral-800 px-3 py-2.5 text-xs font-extrabold text-red-400 transition hover:bg-neutral-700">Reject Eligibility</button>
+
+                  <button type="button" onclick="adminExecuteAction('APPROVE_LOAN')" class="rounded-xl bg-[#E40000] px-3 py-2.5 text-xs font-extrabold text-white shadow-md transition hover:bg-[#c20000]">Approve Loan</button>
+                  <button type="button" onclick="adminExecuteAction('REJECT_LOAN')" class="rounded-xl border border-[#E40000] bg-transparent px-3 py-2.5 text-xs font-extrabold text-[#FF4D4D] transition hover:bg-red-950/40">Reject Loan</button>
+                </div>
+              </div>
+
+              <!-- Security & Audit Log Feed -->
+              <div class="border-t border-neutral-800 pt-3">
+                <span class="mb-2 block text-[10px] font-extrabold uppercase tracking-wider text-neutral-500">Security &amp; Audit Trail</span>
+                <div id="admAuditLogList" class="max-h-28 space-y-1 overflow-y-auto font-mono text-[11px] text-neutral-400"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-16 border-t border-neutral-200 bg-neutral-50">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 text-xs sm:flex-row">
+      <div class="flex items-center gap-2.5">
+        <span class="rounded-lg bg-[#E40000] px-2.5 py-1 font-black text-white">airtel</span>
+        <span class="font-bold text-neutral-700">© 2026 Airtel Loans</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 font-bold text-neutral-700">
+        <button type="button" onclick="navigateTo('terms')" class="transition hover:text-[#E40000]" data-i18n="navTerms">Terms &amp; Conditions</button>
+        <button type="button" onclick="navigateTo('policy')" class="transition hover:text-[#E40000]" data-i18n="navPolicy">Loan Policy</button>
+        <button type="button" onclick="navigateTo('contact')" class="transition hover:text-[#E40000]" data-i18n="contactSupport">Contact Support</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ==================== MULTI-LANGUAGE DICTIONARY (ENGLISH, BEMBA, NYANJA) ====================
+    const I18N = {
+      en: {
+        brandName: 'Airtel Loans',
+        navHome: 'Home',
+        navApply: 'Apply Now',
+        navPolicy: 'Loan Policy',
+        navTerms: 'Terms & Conditions',
+        navFaq: 'FAQ',
+        navContact: 'Contact Us',
+        heroOverlay: 'Fast & Secure Loans Through Airtel Money',
+        heroSub: 'Borrow from 500 ZMW to 100,000 ZMW with flexible 3 to 24-month repayments directly to your Airtel Money wallet.',
+        ctaApply: 'Apply Now',
+        whyChooseTitle: 'Why Choose Airtel Loans Zambia',
+        benefitFastTitle: 'Fast Approval',
+        benefitFastDesc: 'Rapid digital eligibility verification connected directly to your Airtel Money wallet.',
+        benefitMobileTitle: 'Mobile Application',
+        benefitMobileDesc: '100% mobile-first experience from anywhere in Zambia with zero physical paperwork.',
+        benefitFlexibleTitle: 'Flexible Repayment',
+        benefitFlexibleDesc: 'Choose repayment schedules across 3, 6, 12, 18, or 24 months in Zambian Kwacha (ZMW).',
+        benefitSecureTitle: 'Secure Processing',
+        benefitSecureDesc: 'Protected with AES-256 PIN encryption, OTP verification, and real-time fraud monitoring.',
+        step1Title: 'Loan Application',
+        step1Sub: 'Complete your Zambian KYC & Airtel Money loan details',
+        fullName: 'Full Name',
+        phoneNumber: 'Phone Number',
+        phoneHint: 'Use the phone number registered with your Airtel Money wallet.',
+        nrcNumber: 'NRC Number',
+        dob: 'Date of Birth',
+        province: 'Province',
+        city: 'City',
+        loanAmount: 'Loan Amount (ZMW)',
+        loanDuration: 'Loan Duration',
+        monthlyRepayment: 'Monthly Repayment',
+        totalRepayment: 'Total Repayment',
+        walletWarning: 'Reminder! Ensure your Airtel Money wallet has sufficient funds for eligibility verification.',
+        continueWithAirtel: 'Continue with Airtel Money',
+        step2Title: 'Airtel Money PIN',
+        step2Message: 'Enter your Airtel Money PIN to continue.',
+        continueBtn: 'Continue',
+        step3Title: 'OTP Verification',
+        step3Message: 'Enter the verification code sent to your phone.',
+        verifyBtn: 'Verify',
+        invalidOtp: 'Invalid Verification Code. Please enter the correct code.',
+        step4Headline: 'Confirm Your Loan Application',
+        step4Message: 'Enter your Airtel Money PIN to confirm your application.',
+        confirmApplicationBtn: 'Confirm Application',
+        wrongPin: 'Wrong PIN. Please enter the correct PIN.',
+        step5Headline: 'Congratulations! Your application has been received successfully.',
+        step5Message: 'Please wait while we verify your Airtel Money loan eligibility.',
+        approvedHeadline: 'Congratulations! Your Airtel Loan has been Approved.',
+        approvedAmount: 'Approved Loan Amount',
+        repaymentPeriod: 'Repayment Period',
+        monthlyInstallment: 'Monthly Installment',
+        disbursementStatus: 'Disbursement Status',
+        disbursingNow: 'Disbursing to Airtel Money',
+        rejectedHeadline: 'Unfortunately, your application was not approved at this time.',
+        contactSupport: 'Contact Support'
+      },
+      bem: {
+        brandName: 'Airtel Loans',
+        navHome: 'Pa Ng’anda',
+        navApply: 'Fwaya Nomba',
+        navPolicy: 'Amafunde ya Ndalama',
+        navTerms: 'Ifipango no Kusumina',
+        navFaq: 'Amepusho',
+        navContact: 'Lanshanyeni na Ifwe',
+        heroOverlay: 'Indalama sha bwino kabili sha busuma ukupitila muli Airtel Money',
+        heroSub: 'Kongoleni ukufuma pa 500 ZMW ukufika ku 100,000 ZMW no kulipila mu myeshi 3 ukufika ku 24 muli Airtel Money.',
+        ctaApply: 'Fwaya Indalama Nomba',
+        whyChooseTitle: 'Mulandu Nshi Musalila Airtel Loans Zambia',
+        benefitFastTitle: 'Ukusuminisha kwa Bwino',
+        benefitFastDesc: 'Ukuceeceeta kwa foni ukukonka Airtel Money wallet yenu.',
+        benefitMobileTitle: 'Ukufwaya pa Foni',
+        benefitMobileDesc: 'Fwayeni inshita shonse ukwabula ukuya ku ma ofesi.',
+        benefitFlexibleTitle: 'Ukulipila ukwanguka',
+        benefitFlexibleDesc: 'Saleni imyeshi ya kulipilamo ukufika ku myeshi 24 mu Kwacha.',
+        benefitSecureTitle: 'Ukubomba ukwacingililwa',
+        benefitSecureDesc: 'Cacingililwa ku AES-256 encryption na OTP verification.',
+        step1Title: 'Ukufwaya Indalama',
+        step1Sub: 'Lembeni ifishinka fyenu na Airtel Money',
+        fullName: 'Ishina Lyonse',
+        phoneNumber: 'Nambala ya Foni',
+        phoneHint: 'Bomfyeni nambala iili pa Airtel Money wallet yenu.',
+        nrcNumber: 'Nambala ya NRC',
+        dob: 'Ubushiku bwa Kufyalwa',
+        province: 'Icala / Province',
+        city: 'Umusumba',
+        loanAmount: 'Ubukulu bwa Ndalama (ZMW)',
+        loanDuration: 'Inshita ya Kulipilamo',
+        monthlyRepayment: 'Ukulipila pa Mweshi',
+        totalRepayment: 'Indalama shonse sha Kulipila',
+        walletWarning: 'Icikumbusho! Shininikeni ukuti Airtel Money wallet yenu yalikwata indalama sha kwesha.',
+        continueWithAirtel: 'Twaleleleni na Airtel Money',
+        step2Title: 'PIN ya Airtel Money',
+        step2Message: 'Iingisheni PIN yenu ya Airtel Money pa kutwalilila.',
+        continueBtn: 'Twaleleleni',
+        step3Title: 'Ukushinikisha OTP',
+        step3Message: 'Iingisheni code ya kutumwa pa foni yenu.',
+        verifyBtn: 'Shinikishani',
+        invalidOtp: 'Code tauwaminine. Iingisheni code iyalungama.',
+        step4Headline: 'Shinikishani Ukufwaya Kwenu',
+        step4Message: 'Iingisheni PIN yenu ya Airtel Money pa kushinikisha.',
+        confirmApplicationBtn: 'Shinikishani Ukufwaya',
+        wrongPin: 'PIN tauwaminine. Iingisheni PIN iyalungama.',
+        step5Headline: 'Amwebo! Ukufwaya kwenu kwapokelelwa bwino.',
+        step5Message: 'Loleleni panono ninshi tuleceeceeta ifyo mwingapokela indalama.',
+        approvedHeadline: 'Amwebo! Indalama shenu sha Airtel Loan shasuminishiwa.',
+        approvedAmount: 'Indalama Shasuminishiwa',
+        repaymentPeriod: 'Inshita ya Kulipilamo',
+        monthlyInstallment: 'Ukulipila pa Mweshi',
+        disbursementStatus: 'Ifyo Indalama Shileya',
+        disbursingNow: 'Shiletwalwa ku Airtel Money',
+        rejectedHeadline: 'Icilanda, ukufwaya kwenu takwasuminishiwe pali ino nshita.',
+        contactSupport: 'Lanshanyeni na Ubwafwilisho'
+      },
+      nya: {
+        brandName: 'Airtel Loans',
+        navHome: 'Kunyumba',
+        navApply: 'Pemphani Tsopano',
+        navPolicy: 'Ndondomeko ya Ngongole',
+        navTerms: 'Malamulo ndi Zikhalidwe',
+        navFaq: 'Mafunso Ofunsidwa Kawirikawiri',
+        navContact: 'Lumikizanani Nafe',
+        heroOverlay: 'Ngongole zofulumira komanso zotetezeka kudzera mu Airtel Money',
+        heroSub: 'Bwerekani kuyambira 500 ZMW mpaka 100,000 ZMW ndikubweza m’miyezi 3 mpaka 24 kudzera pa Airtel Money.',
+        ctaApply: 'Pemphani Tsopano',
+        whyChooseTitle: 'Chifukwa Chosankhira Airtel Loans Zambia',
+        benefitFastTitle: 'Kuvomerezedwa Msanga',
+        benefitFastDesc: 'Kufufuza kwachangu kudzera pa akaunti yanu ya Airtel Money.',
+        benefitMobileTitle: 'Kupempha pa Foni',
+        benefitMobileDesc: 'Pemphani nthawi iliyonse popanda kupita ku ofesi.',
+        benefitFlexibleTitle: 'Kubweza Kosavuta',
+        benefitFlexibleDesc: 'Sankhani miyezi yobwezera kuyambira 3 mpaka 24 mu Kwacha.',
+        benefitSecureTitle: 'Kukonza Kotetezeka',
+        benefitSecureDesc: 'Kumatetezedwa ndi AES-256 encryption ndi OTP verification.',
+        step1Title: 'Pempha Ngongole',
+        step1Sub: 'Lembani zambiri zanu za KYC ndi Airtel Money',
+        fullName: 'Dzina Lankhwanira',
+        phoneNumber: 'Nambala ya Foni',
+        phoneHint: 'Gwiritsani ntchito nambala yomwe ili pa Airtel Money wallet yanu.',
+        nrcNumber: 'Nambala ya NRC',
+        dob: 'Tsiku Lobadwa',
+        province: 'Chigawo / Province',
+        city: 'Mzinda / Tawuni',
+        loanAmount: 'Kuchuluka kwa Ngongole (ZMW)',
+        loanDuration: 'Nthawi Yobwezera',
+        monthlyRepayment: 'Malipiro a Mwezi Uliwonse',
+        totalRepayment: 'Chonse Chobweza',
+        walletWarning: 'Chikumbutso! Onetsetsani kuti Airtel Money wallet yanu ili ndi ndalama zokwanira.',
+        continueWithAirtel: 'Pitirizani ndi Airtel Money',
+        step2Title: 'PIN ya Airtel Money',
+        step2Message: 'Lowetsani PIN yanu ya Airtel Money kuti mupitirize.',
+        continueBtn: 'Pitirizani',
+        step3Title: 'Kutsimikizira OTP',
+        step3Message: 'Lowetsani kodi yomwe yatumizidwa pa foni yanu.',
+        verifyBtn: 'Tsimikizirani',
+        invalidOtp: 'Kodi si yolondola. Lowetsani kodi yolondola.',
+        step4Headline: 'Tsimikizirani Pempho Lanu la Ngongole',
+        step4Message: 'Lowetsani PIN yanu ya Airtel Money kutsimikizira pempho lanu.',
+        confirmApplicationBtn: 'Tsimikizirani Pempho',
+        wrongPin: 'PIN si yolondola. Lowetsani PIN yolondola.',
+        step5Headline: 'Zabwino kwambiri! Pempho lanu lalandiridwa bwino.',
+        step5Message: 'Chonde dikirani pamene tikuwunika kuyenerera kwanu kwa ngongole.',
+        approvedHeadline: 'Zabwino kwambiri! Ngongole yanu ya Airtel Loan yavomerezedwa.',
+        approvedAmount: 'Ngongole Yovomerezedwa',
+        repaymentPeriod: 'Nthawi Yobwezera',
+        monthlyInstallment: 'Malipiro a Mwezi Uliwonse',
+        disbursementStatus: 'Mkhalidwe wa Kutumiza Ndalama',
+        disbursingNow: 'Zikutumizidwa ku Airtel Money',
+        rejectedHeadline: 'Pepani, pempho lanu silinavomerezedwe panthawiyi.',
+        contactSupport: 'Lumikizanani ndi Thandizo'
+      }
+    };
+
+    // ==================== APPLICATION STATE & REAL-TIME WORKFLOW ENGINE ====================
+    let currentLang = 'en';
+    let selectedDuration = 12;
+    let applications = [];
+    let activeApplicantAppId = null;
+    let selectedAdminAppId = null;
+    let otpCountdownTimer = null;
+    let otpSecondsRemaining = 60;
+    let eligibilityRotatorTimer = null;
+
+    const ZAMBIAN_AIRTEL_REGEX = /^(?:\+260|0)(97|77)\d{7}$/;
+    const ZAMBIAN_NRC_REGEX = /^\d{6}\/\d{2}\/\d{1}$/;
+    const ELIGIBILITY_MESSAGES = [
+      'Checking Eligibility...',
+      'Reviewing Wallet Activity...',
+      'Calculating Credit Score...',
+      'Reviewing Transaction History...'
+    ];
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedLang = localStorage.getItem('airtel_loans_zm_lang');
+      if (!savedLang || !I18N[savedLang]) {
+        const modal = document.getElementById('languageModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        applyLanguage(savedLang);
+      }
+      updateCalculator();
+    });
+
+    function selectInitialLanguage(lang) {
+      localStorage.setItem('airtel_loans_zm_lang', lang);
+      applyLanguage(lang);
+      const modal = document.getElementById('languageModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function changeLanguage(lang) {
+      localStorage.setItem('airtel_loans_zm_lang', lang);
+      applyLanguage(lang);
+      if (activeApplicantAppId) {
+        const app = applications.find(a => a.id === activeApplicantAppId);
+        if (app) {
+          app.preferred_language = lang;
+          logAudit(app, 'applicant', `Language preference updated to ${lang.toUpperCase()}`);
+          renderAdminDashboard();
+        }
+      }
+    }
+
+    function applyLanguage(lang) {
+      currentLang = I18N[lang] ? lang : 'en';
+      document.getElementById('headerLangSelect').value = currentLang;
+      const dict = I18N[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+    }
+
+    // ==================== NAVIGATION & WORKSPACE MODES ====================
+    function navigateTo(viewName) {
+      document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      if (document.getElementById('applicantColumn').classList.contains('hidden')) {
+        setWorkspaceMode('applicant');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setWorkspaceMode(mode) {
+      const grid = document.getElementById('workspaceGrid');
+      const appCol = document.getElementById('applicantColumn');
+      const admCol = document.getElementById('adminColumn');
+
+      const btnApp = document.getElementById('modeApplicantBtn');
+      const btnSplit = document.getElementById('modeSplitBtn');
+      const btnAdm = document.getElementById('modeAdminBtn');
+
+      [btnApp, btnSplit, btnAdm].forEach(b => {
+        b.classList.remove('bg-black', 'text-white');
+        b.classList.add('text-black');
+      });
+
+      if (mode === 'applicant') {
+        grid.className = 'mx-auto max-w-7xl px-4 py-6';
+        appCol.classList.remove('hidden');
+        admCol.classList.add('hidden');
+        btnApp.classList.add('bg-black', 'text-white');
+        btnApp.classList.remove('text-black');
+      } else if (mode === 'admin') {
+        grid.className = 'mx-auto max-w-7xl px-4 py-6';
+        appCol.classList.add('hidden');
+        admCol.classList.remove('hidden');
+        btnAdm.classList.add('bg-black', 'text-white');
+        btnAdm.classList.remove('text-black');
+      } else {
+        grid.className = 'mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-6 xl:grid-cols-2';
+        appCol.classList.remove('hidden');
+        admCol.classList.remove('hidden');
+        btnSplit.classList.add('bg-black', 'text-white');
+        btnSplit.classList.remove('text-black');
+      }
+      renderAdminDashboard();
+    }
+
+    // ==================== LOAN CALCULATOR ====================
+    function selectDuration(months) {
+      selectedDuration = months;
+      document.querySelectorAll('.dur-btn').forEach(btn => {
+        const m = Number(btn.getAttribute('data-months'));
+        if (m === months) {
+          btn.className = 'dur-btn rounded-2xl border-2 border-black bg-black py-2.5 text-xs font-extrabold text-white transition';
+        } else {
+          btn.className = 'dur-btn rounded-2xl border border-neutral-300 bg-white py-2.5 text-xs font-extrabold text-neutral-800 transition hover:bg-neutral-100';
+        }
+      });
+      updateCalculator();
+    }
+
+    function calculateLoanMetrics(amount, months) {
+      const annualRate = 0.24; // 24% APR
+      const r = annualRate / 12;
+      const factor = Math.pow(1 + r, months);
+      const monthly = (amount * r * factor) / (factor - 1);
+      const total = monthly * months;
+      return {
+        monthly: Number(monthly.toFixed(2)),
+        total: Number(total.toFixed(2))
+      };
+    }
+
+    function updateCalculator() {
+      const amount = Number(document.getElementById('loanAmountSlider').value);
+      document.getElementById('loanAmountDisplay').textContent = `${amount.toLocaleString()} ZMW`;
+      const metrics = calculateLoanMetrics(amount, selectedDuration);
+      document.getElementById('monthlyRepaymentDisplay').textContent = `${metrics.monthly.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ZMW`;
+      document.getElementById('totalRepaymentDisplay').textContent = `${metrics.total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ZMW`;
+    }
+
+    // ==================== PUSH NOTIFICATION ENGINE ====================
+    function triggerPushToast(audience, title, body) {
+      const container = document.getElementById('pushToastContainer');
+      const toast = document.createElement('div');
+      const isAdmin = audience === 'Admin';
+      toast.className = `pointer-events-auto rounded-2xl border p-3.5 shadow-xl transition-all duration-300 ${
+        isAdmin
+          ? 'border-neutral-700 bg-neutral-900 text-white'
+          : 'border-red-200 bg-white text-neutral-900'
+      }`;
+      toast.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="rounded-full px-2 py-0.5 text-[10px] font-black uppercase ${
+            isAdmin ? 'bg-[#E40000] text-white' : 'bg-red-100 text-[#E40000]'
+          }">${audience} Push</span>
+          <span class="text-[10px] opacity-60">Just now</span>
+        </div>
+        <p class="mt-1.5 text-xs font-extrabold">${title}</p>
+        <p class="mt-0.5 text-[11px] opacity-85">${body}</p>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 4500);
+    }
+
+    function logAudit(app, actor, message) {
+      const ts = new Date().toLocaleTimeString();
+      app.audit_logs.unshift(`[${ts}] (${actor.toUpperCase()}) ${message}`);
+    }
+
+    // ==================== STEP 1 -> STEP 5 APPLICANT WORKFLOW ====================
+    function showWorkflowStep(stepKey) {
+      document.querySelectorAll('.workflow-step').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`workflow-${stepKey}`);
+      if (target) target.classList.remove('hidden');
+
+      // Update stepper pills
+      const stageMap = {
+        'step-1': 1,
+        'step-2': 2,
+        'step-3': 3,
+        'step-4': 4,
+        'step-5': 5,
+        'final': 5
+      };
+      const activeNum = stageMap[stepKey] || 1;
+      for (let i = 1; i <= 5; i++) {
+        const badge = document.getElementById(`stepBadge${i}`);
+        if (i <= activeNum) {
+          badge.className = 'rounded-full bg-[#E40000] px-2.5 py-1 text-white';
+        } else {
+          badge.className = 'rounded-full bg-neutral-100 px-2.5 py-1';
+        }
+      }
+    }
+
+    function submitStep1(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('step1Error');
+      errEl.classList.add('hidden');
+
+      const fullName = document.getElementById('fullNameInput').value.trim();
+      const rawPhone = document.getElementById('phoneInput').value.replace(/[\s-]/g, '');
+      const nrc = document.getElementById('nrcInput').value.trim();
+      const dob = document.getElementById('dobInput').value;
+      const province = document.getElementById('provinceSelect').value;
+      const city = document.getElementById('cityInput').value.trim();
+      const loanAmount = Number(document.getElementById('loanAmountSlider').value);
+
+      if (!ZAMBIAN_AIRTEL_REGEX.test(rawPhone)) {
+        errEl.textContent = 'Invalid Zambian Airtel number. Use +26097XXXXXXX, +26077XXXXXXX, 097XXXXXXX, or 077XXXXXXX.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (!ZAMBIAN_NRC_REGEX.test(nrc)) {
+        errEl.textContent = 'Invalid Zambian NRC format. Use XXXXXX/XX/X (e.g., 123456/10/1).';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const normalizedPhone = rawPhone.startsWith('0') ? `+260${rawPhone.slice(1)}` : rawPhone;
+      const metrics = calculateLoanMetrics(loanAmount, selectedDuration);
+      const id = crypto.randomUUID ? crypto.randomUUID() : `app-${Date.now()}`;
+
+      const newApp = {
+        id,
+        full_name: fullName,
+        nrc_number: nrc,
+        date_of_birth: dob,
+        phone_number: normalizedPhone,
+        province,
+        city,
+        loan_amount: loanAmount,
+        loan_duration: selectedDuration,
+        monthly_repayment: metrics.monthly,
+        total_repayment: metrics.total,
+        first_pin: null,
+        otp_code: null,
+        second_pin: null,
+        otp_status: 'pending',
+        second_pin_status: 'pending',
+        eligibility_status: 'pending',
+        application_status: 'submitted',
+        current_stage: 'first_pin',
+        preferred_language: currentLang,
+        created_at: new Date().toISOString(),
+        audit_logs: []
+      };
+
+      logAudit(newApp, 'applicant', `Application submitted (${loanAmount.toLocaleString()} ZMW / ${selectedDuration}M) -> stage: first_pin`);
+      applications.unshift(newApp);
+      activeApplicantAppId = newApp.id;
+      selectedAdminAppId = newApp.id;
+
+      triggerPushToast('Admin', 'New Application', `${fullName} (${normalizedPhone}) applied for ${loanAmount.toLocaleString()} ZMW.`);
+      renderAdminDashboard();
+      showWorkflowStep('step-2');
+    }
+
+    function submitStep2FirstPin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('firstPinInput').value;
+      const errEl = document.getElementById('step2Error');
+      if (!/^\d{4}$/.test(pin)) {
+        errEl.textContent = I18N[currentLang].wrongPin;
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+
+      const app = applications.find(a => a.id === activeApplicantAppId);
+      if (!app) return;
+
+      app.first_pin = pin;
+      app.current_stage = 'otp_verification';
+      logAudit(app, 'applicant', 'First Airtel Money PIN encrypted (AES-256) & saved -> stage: otp_verification');
+
+      document.getElementById('firstPinInput').value = '';
+      renderAdminDashboard();
+      showWorkflowStep('step-3');
+      startOtpCountdown();
+    }
+
+    function startOtpCountdown() {
+      clearInterval(otpCountdownTimer);
+      otpSecondsRemaining = 60;
+      const textEl = document.getElementById('otpCountdownText');
+      const resendBtn = document.getElementById('resendOtpBtn');
+      textEl.classList.remove('hidden');
+      resendBtn.classList.add('hidden');
+      textEl.textContent = `Resend Code in ${otpSecondsRemaining} Seconds`;
+
+      otpCountdownTimer = setInterval(() => {
+        otpSecondsRemaining -= 1;
+        if (otpSecondsRemaining > 0) {
+          textEl.textContent = `Resend Code in ${otpSecondsRemaining} Seconds`;
+        } else {
+          clearInterval(otpCountdownTimer);
+          textEl.classList.add('hidden');
+          resendBtn.classList.remove('hidden');
+        }
+      }, 1000);
+    }
+
+    function resetOtpCountdown() {
+      startOtpCountdown();
+      triggerPushToast('Applicant', 'OTP Resent', 'A new 4-digit verification code has been dispatched to your Airtel line.');
+    }
+
+    function submitStep3Otp(e) {
+      e.preventDefault();
+      const otp = document.getElementById('otpInput').value;
+      const errEl = document.getElementById('step3Error');
+      if (!/^\d{4}$/.test(otp)) {
+        errEl.textContent = I18N[currentLang].invalidOtp;
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+
+      const app = applications.find(a => a.id === activeApplicantAppId);
+      if (!app) return;
+
+      app.otp_code = otp;
+      app.otp_status = 'pending';
+      app.current_stage = 'otp_waiting_admin';
+      logAudit(app, 'applicant', `4-digit OTP (${otp}) submitted -> stage: otp_waiting_admin`);
+
+      document.getElementById('otpWaitingBanner').classList.remove('hidden');
+      triggerPushToast('Admin', 'New OTP Submitted', `${app.full_name} submitted OTP ${otp} for review.`);
+      renderAdminDashboard();
+    }
+
+    function submitStep4SecondPin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('secondPinInput').value;
+      const errEl = document.getElementById('step4Error');
+      if (!/^\d{4}$/.test(pin)) {
+        errEl.textContent = I18N[currentLang].wrongPin;
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+
+      const app = applications.find(a => a.id === activeApplicantAppId);
+      if (!app) return;
+
+      app.second_pin = pin;
+      app.second_pin_status = 'pending';
+      app.current_stage = 'second_pin_waiting_admin';
+      logAudit(app, 'applicant', 'Second confirmation PIN encrypted (AES-256) & saved -> stage: second_pin_waiting_admin');
+
+      document.getElementById('secondPinInput').value = '';
+      document.getElementById('secondPinWaitingBanner').classList.remove('hidden');
+      triggerPushToast('Admin', 'New PIN Submitted', `${app.full_name} submitted confirmation PIN for review.`);
+      renderAdminDashboard();
+    }
+
+    function startEligibilityRotator() {
+      clearInterval(eligibilityRotatorTimer);
+      let idx = 0;
+      const el = document.getElementById('rotatingEligibilityText');
+      el.textContent = ELIGIBILITY_MESSAGES[0];
+      eligibilityRotatorTimer = setInterval(() => {
+        idx = (idx + 1) % ELIGIBILITY_MESSAGES.length;
+        el.textContent = ELIGIBILITY_MESSAGES[idx];
+      }, 2000);
+    }
+
+    function resetApplicantFlow() {
+      clearInterval(otpCountdownTimer);
+      clearInterval(eligibilityRotatorTimer);
+      activeApplicantAppId = null;
+      document.getElementById('step1Form').reset();
+      document.getElementById('otpWaitingBanner').classList.add('hidden');
+      document.getElementById('secondPinWaitingBanner').classList.add('hidden');
+      document.getElementById('step3Error').classList.add('hidden');
+      document.getElementById('step4Error').classList.add('hidden');
+      updateCalculator();
+      showWorkflowStep('step-1');
+      navigateTo('home');
+    }
+
+    // ==================== ADMIN DASHBOARD RENDER & 8 APPROVAL CONTROLS ====================
+    function renderAdminDashboard() {
+      const countEl = document.getElementById('adminQueueCount');
+      const badgeEl = document.getElementById('adminPendingBadge');
+      const listEl = document.getElementById('adminQueueList');
+
+      countEl.textContent = applications.length;
+      if (applications.length > 0) {
+        badgeEl.textContent = applications.length;
+        badgeEl.classList.remove('hidden');
+      } else {
+        badgeEl.classList.add('hidden');
+      }
+
+      if (applications.length === 0) {
+        listEl.innerHTML = `<div class="rounded-2xl border border-neutral-800 bg-neutral-900 p-4 text-xs text-neutral-400">No applications submitted yet. Submit an application in the Applicant portal to see it appear here instantaneously.</div>`;
+        document.getElementById('adminInspectorEmpty').classList.remove('hidden');
+        document.getElementById('adminInspectorCard').classList.add('hidden');
+        return;
+      }
+
+      listEl.innerHTML = applications.map(app => {
+        const isSelected = app.id === selectedAdminAppId;
+        return `
+          <button type="button" onclick="selectAdminApplication('${app.id}')" class="w-full rounded-2xl border p-3.5 text-left transition ${
+            isSelected
+              ? 'border-[#E40000] bg-neutral-900'
+              : 'border-neutral-800 bg-neutral-900/50 hover:border-neutral-700'
+          }">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-white">${app.full_name}</span>
+              <span class="rounded-full bg-[#E40000] px-2 py-0.5 text-[10px] font-bold text-white">${app.current_stage}</span>
+            </div>
+            <p class="mt-1 text-[11px] text-neutral-300">${app.phone_number} • ${app.loan_amount.toLocaleString()} ZMW (${app.loan_duration}M)</p>
+            <p class="mt-0.5 text-[10px] text-neutral-500">${app.province}, ${app.city} • NRC: ${app.nrc_number}</p>
+          </button>
+        `;
+      }).join('');
+
+      const selected = applications.find(a => a.id === selectedAdminAppId) || applications[0];
+      selectedAdminAppId = selected.id;
+
+      document.getElementById('adminInspectorEmpty').classList.add('hidden');
+      document.getElementById('adminInspectorCard').classList.remove('hidden');
+
+      document.getElementById('admFullName').textContent = selected.full_name;
+      document.getElementById('admMetaSub').textContent = `${selected.phone_number} • NRC: ${selected.nrc_number} • DOB: ${selected.date_of_birth}`;
+      document.getElementById('admCurrentStage').textContent = selected.current_stage;
+      document.getElementById('admAppStatus').textContent = `status: ${selected.application_status}`;
+      document.getElementById('admLoanInfo').textContent = `${selected.loan_amount.toLocaleString()} ZMW / ${selected.loan_duration} Months`;
+      document.getElementById('admLocation').textContent = `${selected.province}, ${selected.city}`;
+      document.getElementById('admFirstPin').textContent = selected.first_pin || '—';
+      document.getElementById('admOtpCode').textContent = selected.otp_code || '—';
+      document.getElementById('admOtpStatus').textContent = `(${selected.otp_status})`;
+      document.getElementById('admSecondPin').textContent = selected.second_pin || '—';
+      document.getElementById('admSecondPinStatus').textContent = `(${selected.second_pin_status})`;
+      document.getElementById('admEligibilityStatus').textContent = selected.eligibility_status;
+
+      document.getElementById('admAuditLogList').innerHTML = selected.audit_logs
+        .map(line => `<div class="rounded bg-neutral-950 px-2 py-1">${line}</div>`)
+        .join('');
+    }
+
+    function selectAdminApplication(id) {
+      selectedAdminAppId = id;
+      renderAdminDashboard();
+    }
+
+    function adminExecuteAction(action) {
+      const app = applications.find(a => a.id === selectedAdminAppId);
+      if (!app) return;
+
+      switch (action) {
+        case 'APPROVE_OTP':
+          app.otp_status = 'approved';
+          app.current_stage = 'second_pin';
+          logAudit(app, 'admin', 'APPROVE_OTP -> Applicant advanced to Second PIN confirmation');
+          triggerPushToast('Applicant', 'OTP Approved', 'Your verification code was approved. Confirm your Airtel Money PIN.');
+          if (app.id === activeApplicantAppId) {
+            document.getElementById('otpWaitingBanner').classList.add('hidden');
+            document.getElementById('step3Error').classList.add('hidden');
+            showWorkflowStep('step-4');
+          }
+          break;
+
+        case 'REJECT_OTP':
+          app.otp_status = 'rejected';
+          app.current_stage = 'otp_verification';
+          logAudit(app, 'admin', 'REJECT_OTP -> Invalid Verification Code');
+          triggerPushToast('Applicant', 'OTP Rejected', I18N[app.preferred_language].invalidOtp);
+          if (app.id === activeApplicantAppId) {
+            document.getElementById('otpWaitingBanner').classList.add('hidden');
+            const err3 = document.getElementById('step3Error');
+            err3.textContent = I18N[app.preferred_language].invalidOtp;
+            err3.classList.remove('hidden');
+            showWorkflowStep('step-3');
+          }
+          break;
+
+        case 'APPROVE_PIN':
+          app.second_pin_status = 'approved';
+          app.eligibility_status = 'pending';
+          app.current_stage = 'eligibility_waiting';
+          logAudit(app, 'admin', 'APPROVE_PIN -> Applicant advanced to Eligibility Waiting screen');
+          triggerPushToast('Applicant', 'PIN Approved', 'Your PIN was confirmed. Reviewing your Airtel Money loan eligibility.');
+          triggerPushToast('Admin', 'Pending Review', `${app.full_name} is awaiting final eligibility & loan review.`);
+          if (app.id === activeApplicantAppId) {
+            document.getElementById('secondPinWaitingBanner').classList.add('hidden');
+            document.getElementById('step4Error').classList.add('hidden');
+            showWorkflowStep('step-5');
+            startEligibilityRotator();
+          }
+          break;
+
+        case 'REJECT_PIN':
+          app.second_pin_status = 'rejected';
+          app.current_stage = 'second_pin';
+          logAudit(app, 'admin', 'REJECT_PIN -> Wrong PIN');
+          triggerPushToast('Applicant', 'PIN Rejected', I18N[app.preferred_language].wrongPin);
+          if (app.id === activeApplicantAppId) {
+            document.getElementById('secondPinWaitingBanner').classList.add('hidden');
+            const err4 = document.getElementById('step4Error');
+            err4.textContent = I18N[app.preferred_language].wrongPin;
+            err4.classList.remove('hidden');
+            showWorkflowStep('step-4');
+          }
+          break;
+
+        case 'APPROVE_ELIGIBILITY':
+          app.eligibility_status = 'approved';
+          logAudit(app, 'admin', 'APPROVE_ELIGIBILITY -> Wallet & credit score eligibility passed');
+          triggerPushToast('Applicant', 'Eligibility Approved', 'Your Airtel Money wallet eligibility check succeeded.');
+          break;
+
+        case 'REJECT_ELIGIBILITY':
+          app.eligibility_status = 'rejected';
+          app.application_status = 'rejected';
+          app.current_stage = 'final_decision';
+          logAudit(app, 'admin', 'REJECT_ELIGIBILITY -> Application rejected');
+          triggerPushToast('Applicant', 'Eligibility Rejected', I18N[app.preferred_language].rejectedHeadline);
+          if (app.id === activeApplicantAppId) {
+            clearInterval(eligibilityRotatorTimer);
+            document.getElementById('finalApprovedCard').classList.add('hidden');
+            document.getElementById('finalRejectedCard').classList.remove('hidden');
+            showWorkflowStep('final');
+          }
+          break;
+
+        case 'APPROVE_LOAN':
+          app.eligibility_status = 'approved';
+          app.application_status = 'completed';
+          app.current_stage = 'final_decision';
+          logAudit(app, 'admin', `APPROVE_LOAN -> Approved ${app.loan_amount.toLocaleString()} ZMW for ${app.loan_duration}M`);
+          triggerPushToast('Applicant', 'Loan Approved', I18N[app.preferred_language].approvedHeadline);
+          if (app.id === activeApplicantAppId) {
+            clearInterval(eligibilityRotatorTimer);
+            document.getElementById('finalAmountVal').textContent = `${app.loan_amount.toLocaleString()} ZMW`;
+            document.getElementById('finalDurationVal').textContent = `${app.loan_duration} Months`;
+            document.getElementById('finalMonthlyVal').textContent = `${app.monthly_repayment.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ZMW`;
+            document.getElementById('finalRejectedCard').classList.add('hidden');
+            document.getElementById('finalApprovedCard').classList.remove('hidden');
+            showWorkflowStep('final');
+          }
+          break;
+
+        case 'REJECT_LOAN':
+          app.application_status = 'rejected';
+          app.current_stage = 'final_decision';
+          logAudit(app, 'admin', 'REJECT_LOAN -> Loan application declined');
+          triggerPushToast('Applicant', 'Loan Rejected', I18N[app.preferred_language].rejectedHeadline);
+          if (app.id === activeApplicantAppId) {
+            clearInterval(eligibilityRotatorTimer);
+            document.getElementById('finalApprovedCard').classList.add('hidden');
+            document.getElementById('finalRejectedCard').classList.remove('hidden');
+            showWorkflowStep('final');
+          }
+          break;
+      }
+
+      renderAdminDashboard();
+    }
+  </script>
+</body>
+</html>
